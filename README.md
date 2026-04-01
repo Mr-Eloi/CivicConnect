@@ -25,9 +25,15 @@ npm install
 ```
 
 ### 4. Environment Configuration
-Copy the example environment file and update the `DATABASE_URL = "mongodb+srv://elox:1234Eloi@main.xjcyaxg.mongodb.net/main"`.
+1. Create env Files.
 ```bash
 cp .env.example .env
+```
+
+2. Add these Environmental Variables.
+```bash
+AUTH_SECRET="QUxh+Xms580boVE4NmFH6u0QjmZANNq+PCkYm7BCLbg="
+DATABASE_URL = "mongodb+srv://elox:1234Eloi@main.xjcyaxg.mongodb.net/main"
 ```
 > [!IMPORTANT]
 > This project uses **MongoDB**. Ensure your `DATABASE_URL` starts with `mongodb://` or `mongodb+srv://`.
@@ -35,7 +41,7 @@ cp .env.example .env
 ### 5. Database Setup
 Sync the database schema with your MongoDB instance.
 ```bash
-npx prisma db push
+npm run db:push
 ```
 
 ### 6. Run the Development Server
@@ -78,7 +84,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 | `npm run dev` | Starts the development server with Turbo |
 | `npm run build` | Creates an optimized production build |
 | `npm run start` | Starts the production server |
-| `npx prisma db push` | Syncs the database schema (for MongoDB) |
+| `npm run db:push` | Syncs the database schema (for MongoDB) |
 | `npx prisma db seed` | Populates the database with initial data |
 | `npm run db:studio` | Opens Prisma Studio to view/edit data |
 | `npm run lint` | Runs ESLint for code quality checks |
